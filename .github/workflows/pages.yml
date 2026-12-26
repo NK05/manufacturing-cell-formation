@@ -1,0 +1,43 @@
+name: Publish static demo
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/check.py && python tests/cells.py
+      - run: python tests/exhaustive.py
+      - run: python tests/methods.py
+      - run: python tests/formation.py
+      - run: python tests/production.py
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.cjs
+        env:
+          USE_CHROMIUM: "1"
+      - run: |
+          mkdir site
+          cp index.html style.css cells.css roc.js methods.js formation.js views.js cells.js assessment.js display.js app.js site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

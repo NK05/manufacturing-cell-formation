@@ -1,0 +1,26 @@
+name: Verify machine and part ordering
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/check.py
+      - run: python tests/cells.py
+      - run: python tests/exhaustive.py
+      - run: python tests/methods.py
+      - run: python tests/formation.py
+      - run: python tests/production.py
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.cjs
+        env:
+          USE_CHROMIUM: "1"

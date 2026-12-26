@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Machine & part grouping | Nakai Mashamba</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cells.css"><header><div><b><i>▦</i> Manufacturing systems</b><span>Nakai Mashamba</span></div></header>
+<main>
+<section class="top"><div><small>GROUP TECHNOLOGY &nbsp; / &nbsp; MATRIX ORDERING</small>
+<h1>Which machines belong in the same cell?</h1>
+<p>Compare layouts, explore shared operations and test production assumptions.</p></div>
+<div class="actions"><button id="download">Matrix CSV</button> <button id="summary">↓ Save full analysis</button></div></section>
+<nav><label>Example &nbsp;<select id="example"><option>Original 2022 example</option><option>Two separate groups</option><option>Machine shop</option><option>Custom routing</option><option>Mixed routing</option><option>Three families</option></select></label><button id="edit">Edit matrix</button><button id="reset">Reset</button><span id="modified" hidden>Edited</span></nav>
+<section id="setup"><label>Method &nbsp;<select id="method"></select></label><label>Cells <select id="cellCount"></select></label><details id="advanced"><summary>Advanced settings</summary><div><label>Similarity <select id="coefficient"><option>Jaccard</option><option>Dice</option><option>Cosine</option></select></label><label>Density weight <select id="weight"><option value="0">0%</option><option value=".25">25%</option><option value=".5" selected>50%</option><option value=".75">75%</option><option value="1">100%</option></select></label></div></details></section>
+<div id="context"><strong id="stats"></strong><span id="active"></span></div>
+<p id="exportNotice" role="status" hidden></p>
+<form hidden><h2 id="editTitle">Edit routing</h2><p id="pending" role="status">The results below show the last applied matrix. A new dataset or changed dimensions start a new shift scenario. Apply or cancel to resume editing the grid and saving files.</p><label>One line per machine, one digit per part. Use 1 for required and 0 for unused. You can paste comma-separated digits.
+<textarea aria-describedby="pending" rows="7" spellcheck="false"></textarea></label><button>Apply matrix</button> <button type="button" id="close">Cancel</button><p role="alert"></p></form>
+<section id="warning" role="status" hidden></section><section id="metrics"></section><section id="views"><button data-view="layout" aria-pressed="true">Cell formation</button><button data-view="similarity" aria-pressed="false">Similarity &amp; tree</button><button data-view="flow" aria-pressed="false">Production flow</button></section>
+<div id="layout"><div class="panels">
+<article><small>01 &nbsp; / &nbsp; INPUT</small><h2>Input routing</h2><div id="source" tabindex="0" aria-label="Editable matrix. Use arrow keys to move between operations." role="region"></div></article>
+<article><small>02 &nbsp; / &nbsp; RESULT</small><h2 id="methodTitle"></h2><div id="result" tabindex="0" aria-label="Grouped matrix" role="region"></div><p id="key"><span>■ Cell 1</span><span>■ Cell 2</span><span>1* Outside assigned cell</span></p></article>
+</div>
+<section id="cuts"><b>End Cell 1 after</b><label>Machine <select id="rowCut"></select></label><label>Part <select id="colCut"></select></label><button id="best">Best ordered split</button><span id="comparison"></span></section>
+<p id="auto"></p><section id="bench">
+<h2>Compare the same routing</h2>
+<p id="benchNote"></p>
+<div class="overflow" tabindex="0" role="region" aria-label="Method results"><table id="scores"><thead><tr><th>Method</th><th>Efficacy</th><th>Efficiency</th><th>Coverage</th><th>Density</th><th>Gaps</th><th>Exceptions</th></tr></thead><tbody></tbody></table></div>
+<p id="compareHint"></p>
+</section>
+<section id="insight"  aria-live="polite"></section>
+<section id="names"></section>
+<details><summary>How are the cells chosen and scored?</summary><p>A cell is a diagonal block of machines and parts. A gap is an unused position inside a block. An exception is a required operation outside its assigned block.</p><p>Grouping efficacy = required pairs inside ÷ (all required pairs + gaps). The highest score wins. The search keeps the chosen order fixed. Two cells allow manual cuts. Three to six cells use automatic boundaries.</p><p>Coverage is the share of required pairs inside the cells. Density is the share of internal positions used. Efficiency uses the selected density weight and puts the remaining weight on the fraction of outside positions left empty. These measures do not include production volumes.</p><p id="formula"></p></details>
+<details><summary>How did the order change?</summary><p id="methodInfo">Read each row as a binary number, starting at the left. Sort highest first, then do the same for columns from top to bottom. Repeat until neither order changes. Ties keep their previous order.</p><div id="passes"></div></details>
+</div>
+<section id="similarity" hidden class="sheet">
+<div class="toolbar"><h2>Routing similarity</h2><label>Compare <select id="axis"><option>Machines</option><option>Parts</option></select></label>
+<label>Tree linkage <select id="treeLink"><option>average</option><option>single</option><option>complete</option></select></label></div>
+<div id="treeState"><span></span> <button id="applyTree">Apply to cell formation</button></div><p id="treeInfo"></p><div class="plots"><div><h3>Similarity coefficients</h3><div class="scale">0 · No overlap <i></i> 1 · Identical</div><div class="overflow" id="heat" tabindex="0"></div><p id="pair" aria-live="polite"></p></div>
+<div><h3>Cluster dendrogram</h3><div id="tree" class="overflow" tabindex="0"></div><p>Read from left to right. A branch joins at its similarity score. The tree supplies an order. Cell boundaries are scored separately.</p></div></div>
+<details><summary>Inspect each merge</summary><div id="merges"></div></details></section>
+<section id="flow" hidden class="sheet"><h2>Production flow per shift</h2><p>Illustrative inputs. Edit units, sequence, minutes per visit and available hours. Each unit moves separately. Costs are in your chosen currency.</p>
+<div id="flowWarning" hidden></div><div id="outputs" aria-live="polite"></div>
+<div class="toolbar"><h3>Shift assumptions</h3><button id="resetFlow">Reset shift inputs</button></div>
+<div id="inputs"></div></section>
+<footer>Use the groups to explore a layout. Check volumes, operation sequences and machine capacity before moving equipment.</footer>
+</main><script src="roc.js"></script><script src="cells.js"></script><script src="methods.js"></script><script src="assessment.js"></script><script src="display.js"></script><script src="formation.js"></script><script src="views.js"></script><script src="app.js"></script></html>

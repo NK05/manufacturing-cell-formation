@@ -1,0 +1,22 @@
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#142e39;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#112f39;color:white}header div,main{width:min(1160px,94%);margin:auto}
+header div,nav,.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header div{height:58px;justify-content:space-between}
+i{font:25px Arial;color:#6edbc7;vertical-align:middle;margin-right:8px}header span{color:#cee0e1}
+.top{margin:32px 0 22px;justify-content:space-between}small{font:bold 12px Consolas,monospace;letter-spacing:1.3px;color:#096c62}
+h1,h2,p{margin:4px 0}h1{font-size:clamp(24px,3vw,36px);letter-spacing:-1.1px;line-height:1.28}
+h2{font-size:21px;letter-spacing:-.4px}p,footer{color:#46606b}
+button,select{font:600 14px "Segoe UI",sans-serif;padding:9px 14px;background:white;border:1px solid #b9cccf;border-radius:7px;color:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#08675f}#download,form button:first-of-type{background:#09685e;color:white;border-color:transparent}
+strong{margin-left:auto;font-size:14px}nav{margin-bottom:16px}select{padding:8px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article,form{min-width:0;background:white;padding:22px 26px 26px;border:1px solid #d6e1e1;border-radius:12px}
+article>div{overflow:auto;margin-top:14px}table{width:100%;border-spacing:4px;table-layout:fixed}
+td,th{padding:0;text-align:center;font:600 14px Consolas,monospace}th{height:26px;color:#395365}
+td>*{display:grid;place-items:center;width:100%;height:35px;background:#edf2f4;border:0;border-radius:5px;padding:0;font:16px Consolas;color:#71848c}
+td button:hover{box-shadow:inset 0 0 0 2px #ec992a}td button:focus-visible{outline:3px solid #c76e00}
+.on{color:white;background:#37556e}#result .on{background:#087568}
+#insight{margin:18px 0;background:#e0f1ed;border-left:4px solid #087568;padding:16px 22px;border-radius:5px}
+summary{font-weight:600;cursor:pointer}footer{font-size:13px;margin:18px 0 30px}
+textarea{display:block;width:100%;margin:12px 0;font:16px/1.5 Consolas}form{margin-bottom:14px}[role=alert]{color:#982916}
+#passes{overflow-wrap:anywhere;font-family:Consolas,monospace}
+@media(max-width:850px){.panels{grid-template-columns:100%}article{padding:14px}strong{margin:0}header span{font-size:12px}.top{margin-top:20px}table{border-spacing:3px}td>*{height:32px}}
