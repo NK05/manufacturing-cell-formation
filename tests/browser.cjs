@@ -17,6 +17,8 @@ assert.equal(await p.locator('.exception').count(),4)
 await p.click('#best')
 assert.equal(await p.locator('.exception').count(),1)
 const report=async()=>{
+  // Pace bulk test exports to avoid Chromium download throttling on fast runners.
+  await new Promise(resolve=>setTimeout(resolve,550))
   const download=p.waitForEvent('download')
   await p.click('#summary')
   return fs.readFileSync(await (await download).path(),'utf8')
